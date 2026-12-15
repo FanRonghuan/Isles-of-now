@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11121d">
+<meta name="description" content="八座会随倒计时变化的 Three.js 微缩岛屿。">
+<title>片刻岛 · Isles of Now</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body data-isle="meadow">
+<main class="isle-gallery" id="isleGallery" aria-labelledby="galleryTitle" hidden>
+  <svg class="reel-atlas" viewBox="0 0 1200 340" aria-hidden="true">
+    <defs>
+      <linearGradient id="atlasInk"><stop stop-color="#9ebbb2" stop-opacity="0"/><stop offset=".24" stop-color="#8aa7a3" stop-opacity=".37"/><stop offset=".5" stop-color="#c0d4c1" stop-opacity=".54"/><stop offset=".76" stop-color="#8aa7a3" stop-opacity=".37"/><stop offset="1" stop-color="#9ebbb2" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g class="atlas-orbits" fill="none" stroke="url(#atlasInk)">
+      <path d="M15 179C173 130 298 99 433 113S753 229 1185 163"/>
+      <path d="M54 206C199 192 314 154 464 171s300 82 678 21" stroke-dasharray="1 5"/>
+      <path d="M60 240C286 202 351 232 512 219c170-14 213-119 626-100"/>
+      <path d="M20 139C258 205 382 249 564 245s348-75 616-45" stroke-dasharray="3 8" opacity=".55"/>
+      <ellipse cx="600" cy="167" rx="233" ry="46" transform="rotate(-8 600 167)" opacity=".43"/>
+      <ellipse cx="600" cy="167" rx="296" ry="59" transform="rotate(8 600 167)" opacity=".43"/>
+    </g>
+    <g class="atlas-coordinates" fill="none" stroke="#aac5bd" stroke-opacity=".38" stroke-width=".75">
+      <path d="M162 173v14m-7-7h14m849-38v14m-7-7h14M349 103v9m-4.5-4.5h9m526 100v14m-7-7h14M479 74h23m-11.5-9v18M715 246h23m-11.5-9v18"/>
+      <path d="M223 221h54m-27-8v17m674-109h45m-22.5-7v14M312 258l25-18 48 8m413-142 61 13 34-13" opacity=".61"/>
+      <circle cx="250" cy="221" r="8"/><circle cx="947" cy="121" r="7"/>
+      <circle cx="385" cy="248" r="2"/><circle cx="312" cy="258" r="2"/><circle cx="798" cy="106" r="2"/><circle cx="893" cy="106" r="2"/>
+    </g>
+    <g class="atlas-stars" fill="#d2dfc9">
+      <path d="m311 153 2.25 5.75 5.75 2.25-5.75 2.25-2.25 5.75-2.25-5.75-5.75-2.25 5.75-2.25zm560-34 1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5zm-449 64 1 3 3 1-3 1-1 3-1-3-3-1 3-1zm340 22 1.2 3.8 3.8 1.2-3.8 1.2-1.2 3.8-1.2-3.8-3.8-1.2 3.8-1.2z"/>
+      <circle cx="205" cy="126" r="1.8"/><circle cx="277" cy="101" r="1.3"/><circle cx="349" cy="215" r="2"/><circle cx="395" cy="130" r="1.4"/><circle cx="509" cy="255" r="1.6"/><circle cx="693" cy="79" r="1.4"/><circle cx="819" cy="175" r="1.8"/><circle cx="930" cy="190" r="1.1"/><circle cx="986" cy="233" r="1.3"/><circle cx="1051" cy="185" r="1.7"/>
+    </g>
+    <g class="atlas-phases" stroke="#b8bf9d" stroke-width=".9">
+      <circle cx="371" cy="171" r="15" fill="none" opacity=".41"/><path d="M371 156a15 15 0 0 0 0 30c-5.5-6.5-5.5-23.5 0-30Z" fill="#b8bf9d" opacity=".63"/>
+      <circle cx="829" cy="171" r="15" fill="none" opacity=".41"/><path d="M829 156a15 15 0 0 1 0 30c8-6.5 8-23.5 0-30Z" fill="#b8bf9d" opacity=".63"/>
+    </g>
+  </svg>
+  <header class="reel-welcome">
+    <h1 id="galleryTitle">片刻岛</h1>
+    <p class="reel-tagline">选一座岛，专注一会儿。</p>
+    <p class="reel-guide" id="galleryGuide">左右拖动浏览<span aria-hidden="true"> · </span>点击岛屿进入番茄钟</p>
+  </header>
+  <div class="isle-reel" id="isleReel" role="group" aria-label="选择岛屿" aria-describedby="galleryGuide"></div>
+  <div class="reel-capture" id="reelCapture" aria-hidden="true"></div>
+</main>
+<main class="shell" id="timerShell">
+  <header class="top"><span class="brand"><svg viewBox="0 0 30 23" fill="none" aria-hidden="true"><path d="M2 15c4-1 6-7 10-7 3 0 4 4 6 4 2 0 4-3 7-2l3 5M4 18c7-2 12 3 22-1M21 7a2.5 2.5 0 0 1 5 0" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"/></svg><span>ISLES OF NOW</span><small>片刻岛</small></span><span class="top-note">一座岛，一种时间</span><button type="button" id="returnGallery" class="return-gallery" aria-label="返回选择岛屿" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button></header>
+  <div class="composition">
+    <section class="intro">
+      <p id="chapter" class="eyebrow">SEASONS IN MINIATURE</p>
+      <h1 id="sceneTitle">四时草甸</h1>
+      <div id="latin">The Turning Meadow</div>
+      <p id="story" class="story">一束光沿着草甸走完一圈。它经过的地方，会从盛夏染成深秋，再落下一层霜。</p>
+    </section>
+    <section class="stage" id="stage" aria-label="可互动的三维岛屿">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div id="graphic" aria-hidden="true" hidden></div>
+      <span class="stage-hint" id="hint">移动指针，轻轻转动岛屿</span>
+      <div class="tag"><i></i><span id="phase" role="status">盛夏 · 等待开始</span></div>
+    </section>
+  </div>
+  <section class="console" aria-label="选择岛屿与计时">
+    <div class="tabs" role="group" aria-label="切换岛屿">
+      <button class="isle" type="button" data-pick="meadow" aria-pressed="true"><span class="icon meadow"><i></i></span><span>四时草甸<small>THE MEADOW</small></span></button>
+      <button class="isle" type="button" data-pick="coast" aria-pressed="false"><span class="icon coast"><i></i></span><span>暮潮灯塔<small>THE LIGHTHOUSE</small></span></button>
+      <button class="isle" type="button" data-pick="pond" aria-pressed="false"><span class="icon pond"><i></i></span><span>锦鲤浅塘<small>THE KOI POND</small></span></button>
+      <button class="isle" type="button" data-pick="wheat" aria-pressed="false"><span class="icon wheat"><i></i></span><span>秋日麦田<small>THE WHEAT MILL</small></span></button>
+      <button class="isle" type="button" data-pick="surf" aria-pressed="false"><span class="icon surf"><i></i></span><span>追浪一圈<small>THE SURF ISLE</small></span></button>
+      <button class="isle" type="button" data-pick="snow" aria-pressed="false"><span class="icon snow"><i></i></span><span>雪夜邮差<small>THE AURORA POST</small></span></button>
+      <button class="isle" type="button" data-pick="coffee" aria-pressed="false"><span class="icon coffee"><i></i></span><span>咖啡漩涡<small>THE COFFEE SWIRL</small></span></button>
+      <button class="isle" type="button" data-pick="moon" aria-pressed="false"><span class="icon moon"><i></i></span><span>月光谢幕<small>MOONLIT REVERENCE</small></span></button>
+    </div>
+    <div class="controls">
+      <label class="duration"><span>时长</span><select id="duration" aria-label="时长"><option value="10">10 秒</option><option value="30">30 秒</option><option value="60">1 分钟</option><option value="300">5 分钟</option></select></label>
+      <label class="numbers" title="显示倒计时数字"><input id="show" type="checkbox" aria-label="显示倒计时数字"><span class="switch"></span><span class="number-label">数字</span></label>
+      <output id="seconds" aria-label="剩余时间" hidden>00:10</output>
+      <button type="button" id="soundToggle" class="sound-toggle" aria-label="环境声与钢琴" aria-pressed="true" title="环境声与钢琴：开启">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10h3l4-3.5v11L7 14H4z"/><path class="sound-waves" d="M15 9a4 4 0 0 1 0 6m2.7-8.1a6.6 6.6 0 0 1 0 10.2"/><path class="sound-cross" d="m15 10 4 4m0-4-4 4"/></svg>
+      </button>
+      <button type="button" id="reset" class="reset" aria-label="重置" title="重置" disabled><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.7 8a6.5 6.5 0 1 1 .6 5.5M4 4v4.2h4.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" id="go" class="go"><svg viewBox="0 0 18 18" aria-hidden="true"><path id="glyph" d="M6 4 14 9 6 14z"/></svg><span id="action">开始 10 秒</span></button>
+    </div>
+  </section>
+</main>
+<noscript>请启用 JavaScript 体验片刻岛。</noscript>
+<script type="module" src="./main.mjs"></script>
+</body>
+</html>
